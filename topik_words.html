@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOPIK 韩语核心词汇 100</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6a9c78; /* 清新深绿 */
+            --accent-color: #a7d7c5;  /* 清新浅绿 */
+            --bg-gradient-start: #e0f7fa; /* 天空蓝 */
+            --bg-gradient-end: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #333;
+            --text-sub: #666;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start), #f0f4f8);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-main);
+        }
+
+        .header {
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .coin-display {
+            background: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-weight: bold;
+            color: #f59e0b;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            flex: 1;
+            position: relative;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 首页 */
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .dashboard-card h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .menu-btn {
+            background: white;
+            border: none;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-btn:active {
+            transform: scale(0.98);
+        }
+
+        .menu-btn.primary {
+            background: var(--primary-color);
+            color: white;
+            grid-column: span 2;
+        }
+
+        /* 背单词卡片 */
+        .flashcard {
+            flex: 1;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 20px;
+            transition: transform 0.6s;
+        }
+
+        .word-id {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 12px;
+            color: #ccc;
+            font-weight: bold;
+        }
+
+        .word-main {
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .definition-area {
+            opacity: 0;
+            transition: opacity 0.3s;
+            text-align: left;
+            border-top: 1px solid #f1f1f1;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .definition-area.visible {
+            opacity: 1;
+        }
+
+        .part-of-speech {
+            display: inline-block;
+            background: #e0f2f1;
+            color: var(--primary-color);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-right: 8px;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+
+        .meaning {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            vertical-align: middle;
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .korean-ex {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 5px;
+            display: block;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-show { background: #2d3436; color: white; width: 100%; }
+        .btn-forget { background: #ff7675; color: white; display: none; }
+        .btn-remember { background: var(--primary-color); color: white; display: none; }
+
+        /* 游戏界面 */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 12px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            padding: 5px;
+            word-break: break-all;
+            font-family: 'Noto Sans KR', 'Noto Sans SC';
+        }
+
+        .game-card.selected {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .game-card.matched {
+            animation: popOut 0.3s forwards;
+        }
+
+        @keyframes popOut { to { transform: scale(0); opacity: 0; } }
+
+        .nav-back {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .plus-one {
+            position: absolute;
+            color: #f59e0b;
+            font-weight: bold;
+            font-size: 20px;
+            animation: floatUp 1s forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-50px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <button class="nav-back" id="backBtn" style="visibility: hidden;">←</button>
+        <div class="coin-display">
+            <span>🪙</span>
+            <span id="coinCount">0</span>
+        </div>
+    </div>
+
+    <div class="app-container">
+        
+        <div id="homeScreen" class="screen active">
+            <div class="dashboard-card">
+                <h1>TOPIK 必背单词 100</h1>
+                <p style="color: #888; font-size: 14px;">已收录文档前100个核心词</p>
+                <div style="margin-top: 30px;">
+                    <div style="font-size: 12px; color: #aaa;">今日进度</div>
+                    <div style="font-size: 32px; font-weight: bold; color: #333;">
+                        <span id="learnedCount">0</span> / 100
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="menu-btn primary" onclick="startLearning()">
+                    <span>📖 开始背单词</span>
+                </button>
+                <button class="menu-btn" onclick="startGame()">
+                    <span>🎮 单词消消乐</span>
+                    <span style="font-size: 12px; color: #999;">赚金币</span>
+                </button>
+                <button class="menu-btn" onclick="resetProgress()">
+                    <span>↺ 重置进度</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="learnScreen" class="screen">
+            <div class="flashcard" id="flashcard">
+                <div class="word-id" id="wordId">#001</div>
+                <div style="text-align: center;">
+                    <div class="word-main" id="wordText">꺼내다</div>
+                </div>
+                
+                <div class="definition-area" id="definitionArea">
+                    <div>
+                        <span class="part-of-speech" id="wordPos">[动]</span>
+                        <span class="meaning" id="wordMeaning">拿出，掏出</span>
+                    </div>
+                    <div class="example-box">
+                        <span class="korean-ex" id="wordExKr">가방에서 책을 꺼냈습니다.</span>
+                        <span style="color:#888;" id="wordExCn">从包里掏出了书。</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-btns">
+                <button class="action-btn btn-show" id="showAnswerBtn" onclick="showAnswer()">查看答案</button>
+                <button class="action-btn btn-forget" id="forgetBtn" onclick="nextCard(false)">不认识</button>
+                <button class="action-btn btn-remember" id="rememberBtn" onclick="nextCard(true)">记住了 (+1)</button>
+            </div>
+        </div>
+
+        <div id="gameScreen" class="screen">
+            <div style="text-align: center; margin-bottom: 10px; color: #666;">
+                匹配单词和含义 (随机6组)
+            </div>
+            <div class="game-grid" id="gameGrid"></div>
+        </div>
+
+    </div>
+
+    <script>
+        [cite_start]// 核心词汇数据 (提取自文档 0001 - 0100) [cite: 134, 140, 148, 155, 166, 170, 177, 183-189, 214]
+        const vocabularyData = [
+            {id:1, kr:"꺼내다", cn:"拿出，掏出", pos:"[他]", exKr:"가방에서 책을 꺼냈습니다.", exCn:"从包里掏出了书。"},
+            {id:2, kr:"자주", cn:"常常，经常", pos:"[副]", exKr:"저는 요즘 카페에 자주 갑니다.", exCn:"我最近常去咖啡厅。"},
+            {id:3, kr:"설렁탕", cn:"牛杂碎汤", pos:"[名]", exKr:"저는 설렁탕을 가장 좋아합니다.", exCn:"我最喜欢牛杂碎汤"},
+            {id:4, kr:"별", cn:"星星", pos:"[名]", exKr:"밤하늘에 별들이 반짝입니다.", exCn:"夜空中，星星闪闪发亮。"},
+            {id:5, kr:"벚꽃", cn:"樱花", pos:"[名]", exKr:"벚꽃 축제가 열렸습니다.", exCn:"樱花庆典开幕了。"},
+            {id:6, kr:"피다", cn:"(花)开，长", pos:"[自]", exKr:"복숭아 꽃이 피었습니다.", exCn:"桃花开了。"},
+            {id:7, kr:"샤워", cn:"淋浴", pos:"[名]", exKr:"매일 아침 일어나면 샤워를 합니다.", exCn:"每天早上起床后先淋浴"},
+            {id:8, kr:"시작하다", cn:"开始", pos:"[他]", exKr:"저는 요즘 한국어 공부를 시작했습니다.", exCn:"我最近开始学习韩语。"},
+            {id:9, kr:"부인", cn:"夫人", pos:"[名]", exKr:"부인도 함께 오세요.", exCn:"与您的夫人一起来吧。"},
+            {id:10, kr:"발", cn:"脚，足", pos:"[名]", exKr:"손과 발이 차갑습니다.", exCn:"手脚冰凉。"},
+            {id:11, kr:"모르다", cn:"不知道，不懂", pos:"[动]", exKr:"모르는 단어는 사전을 찾습니다.", exCn:"不懂的单词查词典。"},
+            {id:12, kr:"좀", cn:"稍微", pos:"[副]", exKr:"가격이 좀 비쌉니다.", exCn:"价格有点贵。"},
+            {id:13, kr:"나오다", cn:"出来，走出", pos:"[自]", exKr:"2번 출구로 나오십시오.", exCn:"请从2号口出来吧。"},
+            {id:14, kr:"따로", cn:"单独，各自", pos:"[副]", exKr:"따로 계산해 주세요.", exCn:"请分开结账。"},
+            {id:15, kr:"문구점", cn:"文具店", pos:"[名]", exKr:"문구점에 가서 학용품을 샀습니다.", exCn:"去文具店买了文具。"},
+            {id:16, kr:"딸", cn:"女儿", pos:"[名]", exKr:"아들 딸과 함께 살고 있습니다.", exCn:"跟儿女住在一起。"},
+            {id:17, kr:"오리", cn:"鸭子", pos:"[名]", exKr:"오리털 패딩을 즐겨 입습니다.", exCn:"喜欢穿鸭绒羽绒服。"},
+            {id:18, kr:"농구", cn:"篮球", pos:"[名]", exKr:"내일 같이 농구 보러 갈래요?", exCn:"明天一起去看打篮球怎么样？"},
+            {id:19, kr:"놀라다", cn:"吃惊", pos:"[自]", exKr:"소식을 듣고 깜짝 놀랐습니다.", exCn:"听到消息吓了一跳。"},
+            {id:20, kr:"직장", cn:"职场，单位", pos:"[名]", exKr:"직장생활에서 스트레스를 많이 받습니다.", exCn:"在职场生活中受到很大压力"},
+            {id:21, kr:"국제", cn:"国际", pos:"[名]", exKr:"올해 완도에서 국제박람회가 열립니다.", exCn:"今年将在莞岛举行国际博览会。"},
+            {id:22, kr:"이모", cn:"姨妈", pos:"[名]", exKr:"어린 시절, 이모네 집에 자주 놀러 갔습니다.", exCn:"小时候常去姨妈家玩。"},
+            {id:23, kr:"동물", cn:"动物", pos:"[名]", exKr:"동물원의 동물들이...", exCn:"动物园里的动物们..."},
+            {id:24, kr:"인터넷", cn:"互联网", pos:"[名]", exKr:"인터넷으로 사면 가격도 싸고 편리합니다.", exCn:"在网上购买的话，价格便宜还方便。"},
+            {id:25, kr:"유학", cn:"留学", pos:"[名]", exKr:"저는 내년에 한국으로 유학을 갑니다.", exCn:"我明年去韩国留学。"},
+            {id:26, kr:"끓이다", cn:"烧开", pos:"[他]", exKr:"라면을 끓일 때 계란을 꼭 넣습니다.", exCn:"煮方便面时，一定放鸡蛋"},
+            {id:27, kr:"환자", cn:"患者", pos:"[名]", exKr:"현재 독감 환자가 매주 늘어나고 있습니다.", exCn:"目前流感患者的人数每周递增。"},
+            {id:28, kr:"빼다", cn:"减去", pos:"[他]", exKr:"살을 빼려고 합니다.", exCn:"想减肥。"},
+            {id:29, kr:"어울리다", cn:"协调，相配", pos:"[自]", exKr:"단발머리도 잘 어울리시네요.", exCn:"短发也很适合您啊"},
+            {id:30, kr:"마지막", cn:"最后", pos:"[名]", exKr:"마지막 차는 언제입니까?", exCn:"最后一班车是几点？"},
+            {id:31, kr:"콩", cn:"大豆", pos:"[名]", exKr:"콩으로 두부를 만듭니다.", exCn:"用大豆做豆腐"},
+            {id:32, kr:"출근하다", cn:"上班", pos:"[动]", exKr:"저는 요즘 자전거를 타고 출근합니다.", exCn:"我最近骑自行车上班。"},
+            {id:33, kr:"드시다", cn:"吃(敬语)", pos:"[他]", exKr:"점심은 맛있게 드셨어요?", exCn:"午饭吃得好吗？"},
+            {id:34, kr:"외국", cn:"外国", pos:"[名]", exKr:"저는 외국에 여행을 자주 갑니다.", exCn:"我经常去外国旅游。"},
+            {id:35, kr:"각", cn:"各", pos:"[冠]", exKr:"각 지역의 대표 빵을 소개해 주세요.", exCn:"介绍一下各地区的代表性面包。"},
+            {id:36, kr:"브라질", cn:"巴西", pos:"[名]", exKr:"브라질은 축구와 쌈바로 유명합니다.", exCn:"巴西以足球和桑巴闻名。"},
+            {id:37, kr:"추억", cn:"回忆", pos:"[名]", exKr:"잊지 못할 추억이 많습니다.", exCn:"有很多难忘的回忆"},
+            {id:38, kr:"제주도", cn:"济州岛", pos:"[名]", exKr:"제주도에 한번 가보고 싶습니다.", exCn:"我想去济州岛看看"},
+            {id:39, kr:"자료", cn:"资料", pos:"[名]", exKr:"자료를 정리해서 이메일로 보냈습니다.", exCn:"把资料整理后用邮件发过去了。"},
+            {id:40, kr:"선택하다", cn:"选择", pos:"[他]", exKr:"하나 또는 모두를 선택할 수 있습니다.", exCn:"可以选择一个或全部。"},
+            {id:41, kr:"깨끗하다", cn:"干净", pos:"[形]", exKr:"방을 깨끗하게 청소했습니다.", exCn:"把房间打扫干净了"},
+            {id:42, kr:"출구", cn:"出口", pos:"[名]", exKr:"7번 출구로 나오면...", exCn:"从7号出口出来的话..."},
+            {id:43, kr:"교통", cn:"交通", pos:"[名]", exKr:"교통이 편리해요.", exCn:"交通便利。"},
+            {id:44, kr:"교통사고", cn:"交通事故", pos:"[名]", exKr:"촬영 도중 교통사고가 났습니다.", exCn:"拍摄过程中发生了交通事故。"},
+            {id:45, kr:"버리다", cn:"扔掉", pos:"[他]", exKr:"쓰레기는 쓰레기통에 버리십시오.", exCn:"垃圾请扔到垃圾桶里。"},
+            {id:46, kr:"다르다", cn:"不同", pos:"[形]", exKr:"용량에 따라 가격이 다릅니다.", exCn:"根据容量不同，价格也不同。"},
+            {id:47, kr:"후배", cn:"后辈", pos:"[名]", exKr:"선·후배들의 도움으로...", exCn:"在学长学姐和学弟学妹的帮助下..."},
+            {id:48, kr:"호주", cn:"澳大利亚", pos:"[名]", exKr:"호주 여행을 계획하고 있습니다.", exCn:"我打算去澳大利亚旅游。"},
+            {id:49, kr:"올림픽", cn:"奥运会", pos:"[名]", exKr:"올림픽 경기는 4년에 한번 열립니다.", exCn:"奥运会四年举办一次。"},
+            {id:50, kr:"그리다", cn:"画", pos:"[他]", exKr:"유명한 화가가 그린 그림입니다.", exCn:"这是一幅著名画家画的画。"},
+            {id:51, kr:"알다", cn:"知道", pos:"[他]", exKr:"사용방법을 알고 싶습니다.", exCn:"想知道使用方法。"},
+            {id:52, kr:"알리다", cn:"告知", pos:"[他]", exKr:"대학원 합격 소식을 알리려고 합니다.", exCn:"想告知研究生录取的消息。"},
+            {id:53, kr:"비누", cn:"肥皂", pos:"[名]", exKr:"세숫비누로 손을 씻습니다.", exCn:"用香皂洗手。"},
+            {id:54, kr:"러시아", cn:"俄罗斯", pos:"[名]", exKr:"저는 러시아에서 왔습니다.", exCn:"我来自俄罗斯。"},
+            {id:55, kr:"골프", cn:"高尔夫", pos:"[名]", exKr:"골프를 배우고 싶습니다.", exCn:"想学习打高尔夫"},
+            {id:56, kr:"공중전화", cn:"公用电话", pos:"[名]", exKr:"공중전화가 점차 사라지고 있습니다.", exCn:"公用电话正在逐渐消失。"},
+            {id:57, kr:"싫다", cn:"不喜欢，讨厌", pos:"[形]", exKr:"싫으면 하지 않아도 됩니다.", exCn:"如果不喜欢，可以不做。"},
+            {id:58, kr:"가위", cn:"剪刀", pos:"[名]", exKr:"가위로 종이를 오렸습니다.", exCn:"用剪刀剪了纸。"},
+            {id:59, kr:"두껍다", cn:"厚", pos:"[形]", exKr:"추워서 두꺼운 옷을 입었습니다.", exCn:"天冷，所以穿上了厚厚的衣服。"},
+            {id:60, kr:"간호사", cn:"护士", pos:"[名]", exKr:"저는 한국병원 간호사입니다.", exCn:"我是韩国医院的护士"},
+            {id:61, kr:"사탕", cn:"糖果", pos:"[名]", exKr:"사탕, 초콜릿 같은 간식을 좋아해요?", exCn:"你喜欢吃糖果、巧克力之类的零食吗？"},
+            {id:62, kr:"댁", cn:"府上，家(敬)", pos:"[名]", exKr:"방학하면 할머니 댁에 갈 거예요.", exCn:"放假了会到奶奶家去。"},
+            {id:63, kr:"교수", cn:"教授", pos:"[名]", exKr:"저의 꿈은 대학교수입니다.", exCn:"我的梦想是成为大学教授。"},
+            {id:64, kr:"학원", cn:"补习班", pos:"[名]", exKr:"학원에서 학생들이 공부합니다.", exCn:"学生们在补习班学习。"},
+            {id:65, kr:"싸다", cn:"包，裹", pos:"[动]", exKr:"선물을 예쁜 포장지로 쌌습니다.", exCn:"把礼物用漂亮的包装纸包了起来。"},
+            {id:66, kr:"씹다", cn:"嚼", pos:"[他]", exKr:"껌을 씹으면서 충동을 억제합니다.", exCn:"嚼口香糖抑制冲动。"},
+            {id:67, kr:"늘", cn:"常，经常", pos:"[副]", exKr:"늘 웃으면서 인사를 합니다.", exCn:"经常笑着打招呼"},
+            {id:68, kr:"센터", cn:"中心", pos:"[名]", exKr:"주민센터는 주민들이 이용합니다.", exCn:"居民中心供居民使用。"},
+            {id:69, kr:"조용하다", cn:"安静", pos:"[形]", exKr:"저는 말이 없고 조용한 편입니다.", exCn:"我话很少，比较安静。"},
+            {id:70, kr:"이집트", cn:"埃及", pos:"[名]", exKr:"이집트 문명", exCn:"埃及文明"},
+            {id:71, kr:"비슷하다", cn:"相似", pos:"[形]", exKr:"두 사람은 성격이 비슷합니다.", exCn:"两个人性格相似。"},
+            {id:72, kr:"저희", cn:"我们(谦)", pos:"[代]", exKr:"주말에 저희 집으로 놀러 오세요.", exCn:"周末到我家来玩吧。"},
+            {id:73, kr:"콧물", cn:"鼻涕", pos:"[名]", exKr:"감기에 걸려서 콧물이 납니다.", exCn:"因为感冒了，所以流鼻涕。"},
+            {id:74, kr:"호랑이", cn:"老虎", pos:"[名]", exKr:"호랑이 보러 동물원에 가고 싶습니다.", exCn:"想去动物园看老虎。"},
+            {id:75, kr:"걱정하다", cn:"担心", pos:"[他]", exKr:"집 나간 자식을 걱정합니다.", exCn:"担心离家出走的孩子。"},
+            {id:76, kr:"감", cn:"柿子", pos:"[名]", exKr:"감을 자주 먹으면 눈에 좋습니다.", exCn:"常吃柿子有助于眼睛健康。"},
+            {id:77, kr:"감사하다", cn:"感谢", pos:"[动]", exKr:"오늘 초대해 주셔서 감사합니다.", exCn:"谢谢您今天盛情款待"},
+            {id:78, kr:"광고", cn:"广告", pos:"[名]", exKr:"요즘 재미있는 광고들이 많습니다.", exCn:"最近有很多有趣的广告。"},
+            {id:79, kr:"장마", cn:"梅雨", pos:"[名]", exKr:"드디어 장마가 끝났어요.", exCn:"梅雨终于结束了。"},
+            {id:80, kr:"휴일", cn:"休息日", pos:"[名]", exKr:"여러분은 휴일에 뭘 하시나요?", exCn:"大家休息日都做什么？"},
+            {id:81, kr:"그런", cn:"那样的", pos:"[冠]", exKr:"그런 집을 찾기가 힘듭니다.", exCn:"很难找到那样的房子。"},
+            {id:82, kr:"아프리카", cn:"非洲", pos:"[名]", exKr:"저는 아프리카 여행을 꿈 꿉니다.", exCn:"我梦想着去非洲旅行。"},
+            {id:83, kr:"메모", cn:"纸条，笔记", pos:"[名]", exKr:"메모를 남겨 주세요.", exCn:"请留纸条。"},
+            {id:84, kr:"멀다", cn:"远", pos:"[形]", exKr:"버스 정류장이 멀어요.", exCn:"公交车站很远。"},
+            {id:85, kr:"김치", cn:"泡菜", pos:"[名]", exKr:"김장 김치를 담가 보았습니다.", exCn:"尝试着做了过冬泡菜。"},
+            {id:86, kr:"점퍼", cn:"夹克", pos:"[名]", exKr:"추워서 따뜻한 점퍼를 입었습니다.", exCn:"天冷了，穿上了暖和的夹克。"},
+            {id:87, kr:"가을", cn:"秋天", pos:"[名]", exKr:"가을이면 단풍이 붉게 물듭니다.", exCn:"如果到了秋天，枫叶会被染红。"},
+            {id:88, kr:"문장", cn:"句子", pos:"[名]", exKr:"중요한 문장에 밑줄 치세요.", exCn:"请在重要的句子下面画线。"},
+            {id:89, kr:"미용실", cn:"美容院", pos:"[名]", exKr:"미용실에서 머리를 잘랐습니다.", exCn:"在美容院理发了。"},
+            {id:90, kr:"옛날", cn:"以前，古时候", pos:"[名]", exKr:"둘이서 옛날 얘기를 했습니다.", exCn:"两个人聊了过去的事。"},
+            {id:91, kr:"등산", cn:"登山", pos:"[名]", exKr:"등산복과 등산화를 준비하세요.", exCn:"请准备登山服和登山鞋。"},
+            {id:92, kr:"늘다", cn:"增加", pos:"[自]", exKr:"1인 가구가 늘어나고 있습니다.", exCn:"单人家庭正在增加。"},
+            {id:93, kr:"부르다", cn:"呼唤，唱", pos:"[他]", exKr:"저는 노래를 잘 부릅니다.", exCn:"我歌唱得很好。"},
+            {id:94, kr:"봄", cn:"春天", pos:"[名]", exKr:"봄, 여름, 가을, 겨울", exCn:"春、夏、秋、冬"},
+            {id:95, kr:"선수", cn:"选手", pos:"[名]", exKr:"저는 농구선수가 되고 싶습니다.", exCn:"我想成为篮球运动员"},
+            {id:96, kr:"슈퍼마켓", cn:"超市", pos:"[名]", exKr:"슈퍼마켓에 과일 사러 갔습니다.", exCn:"去超市买了水果。"},
+            {id:97, kr:"가끔", cn:"偶尔", pos:"[副]", exKr:"가끔 산책으로 기분전환합니다.", exCn:"偶尔散散步调整心情。"},
+            {id:98, kr:"무", cn:"萝卜", pos:"[名]", exKr:"겨울은 무 요리하기 좋은 시기입니다.", exCn:"冬季是适合做萝卜料理的好时机。"},
+            {id:99, kr:"조카", cn:"侄子(女)", pos:"[名]", exKr:"조카가 집에 놀러 왔습니다.", exCn:"侄子到我家里来玩了。"},
+            {id:100, kr:"양말", cn:"袜子", pos:"[名]", exKr:"선물로 양말을 준비했습니다.", exCn:"作为礼物，准备了一双袜子。"}
+        ];
+
+        // --- 状态管理 ---
+        let coins = 0;
+        let learnedCount = 0;
+        let currentCardIndex = 0;
+        let gameState = {
+            selectedCard: null,
+            matchesFound: 0,
+            totalPairs: 6
+        };
+
+        // --- DOM 元素 ---
+        const coinCountEl = document.getElementById('coinCount');
+        const learnedCountEl = document.getElementById('learnedCount');
+        const backBtn = document.getElementById('backBtn');
+        
+        // --- 初始化 ---
+        function updateCoins(amount, element) {
+            coins += amount;
+            coinCountEl.innerText = coins;
+            
+            if(amount > 0 && element) {
+                const anim = document.createElement('div');
+                anim.classList.add('plus-one');
+                anim.innerText = `+${amount}`;
+                const rect = element.getBoundingClientRect();
+                anim.style.left = rect.left + rect.width/2 + 'px';
+                anim.style.top = rect.top + 'px';
+                document.body.appendChild(anim);
+                setTimeout(() => anim.remove(), 1000);
+            }
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            if (screenId === 'homeScreen') {
+                backBtn.style.visibility = 'hidden';
+            } else {
+                backBtn.style.visibility = 'visible';
+            }
+        }
+
+        backBtn.addEventListener('click', () => {
+            switchScreen('homeScreen');
+            learnedCountEl.innerText = learnedCount;
+        });
+
+        function resetProgress() {
+            learnedCount = 0;
+            currentCardIndex = 0;
+            coins = 0;
+            learnedCountEl.innerText = 0;
+            coinCountEl.innerText = 0;
+            alert("进度已重置");
+        }
+
+        // --- 背单词逻辑 ---
+        function startLearning() {
+            if (currentCardIndex >= vocabularyData.length) {
+                if(confirm("你已经背完所有100个单词了！要重新开始吗？")) {
+                    currentCardIndex = 0;
+                } else {
+                    return;
+                }
+            }
+            switchScreen('learnScreen');
+            loadCard(currentCardIndex);
+        }
+
+        function loadCard(index) {
+            if (index >= vocabularyData.length) {
+                alert("恭喜！所有单词已完成！");
+                switchScreen('homeScreen');
+                return;
+            }
+
+            const data = vocabularyData[index];
+            document.getElementById('wordId').innerText = `#${String(data.id).padStart(3, '0')}`;
+            document.getElementById('wordText').innerText = data.kr;
+            document.getElementById('wordPos').innerText = data.pos;
+            document.getElementById('wordMeaning').innerText = data.cn;
+            document.getElementById('wordExKr').innerText = data.exKr;
+            document.getElementById('wordExCn').innerText = data.exCn;
+
+            // 重置界面状态
+            document.getElementById('definitionArea').classList.remove('visible');
+            document.getElementById('showAnswerBtn').style.display = 'block';
+            document.getElementById('forgetBtn').style.display = 'none';
+            document.getElementById('rememberBtn').style.display = 'none';
+        }
+
+        function showAnswer() {
+            document.getElementById('definitionArea').classList.add('visible');
+            document.getElementById('showAnswerBtn').style.display = 'none';
+            document.getElementById('forgetBtn').style.display = 'block';
+            document.getElementById('rememberBtn').style.display = 'block';
+            
+            const btns = document.querySelector('.action-btns');
+            btns.style.display = 'flex';
+        }
+
+        window.showAnswer = showAnswer;
+
+        function nextCard(remembered) {
+            const btn = remembered ? document.getElementById('rememberBtn') : document.getElementById('forgetBtn');
+            
+            if (remembered) {
+                updateCoins(1, btn);
+                if (currentCardIndex === learnedCount) {
+                    learnedCount++;
+                }
+            }
+            
+            currentCardIndex++;
+            setTimeout(() => {
+                loadCard(currentCardIndex);
+            }, 200); // 轻微延迟让动画更自然
+        }
+        window.nextCard = nextCard;
+
+        // --- 游戏逻辑 (消消乐) ---
+        function startGame() {
+            switchScreen('gameScreen');
+            initGameBoard();
+        }
+
+        function initGameBoard() {
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = '';
+            gameState.selectedCard = null;
+            gameState.matchesFound = 0;
+
+            // 随机选取N个单词
+            const shuffledVocab = [...vocabularyData].sort(() => 0.5 - Math.random());
+            const selectedVocab = shuffledVocab.slice(0, gameState.totalPairs);
+
+            // 创建卡片对
+            let cards = [];
+            selectedVocab.forEach(item => {
+                cards.push({ id: item.id, text: item.kr, type: 'kr' });
+                cards.push({ id: item.id, text: item.cn, type: 'cn' });
+            });
+
+            // 打乱卡片顺序
+            cards.sort(() => 0.5 - Math.random());
+
+            // 渲染
+            cards.forEach(card => {
+                const el = document.createElement('div');
+                el.classList.add('game-card');
+                el.innerText = card.text;
+                el.dataset.id = card.id;
+                // 为了区分中文和韩文，可以给中文稍微小一点字号
+                if(card.type === 'cn') el.style.fontSize = '13px';
+                
+                el.addEventListener('click', (e) => handleCardClick(e, el));
+                grid.appendChild(el);
+            });
+        }
+
+        function handleCardClick(e, element) {
+            if (element.classList.contains('matched') || element === gameState.selectedCard) return;
+
+            element.classList.add('selected');
+
+            if (!gameState.selectedCard) {
+                gameState.selectedCard = element;
+            } else {
+                const firstId = gameState.selectedCard.dataset.id;
+                const secondId = element.dataset.id;
+
+                if (firstId === secondId) {
+                    // 匹配成功
+                    element.classList.remove('selected');
+                    gameState.selectedCard.classList.remove('selected');
+                    
+                    element.classList.add('matched');
+                    gameState.selectedCard.classList.add('matched');
+                    
+                    updateCoins(1, element);
+                    
+                    gameState.selectedCard = null;
+                    gameState.matchesFound++;
+
+                    if (gameState.matchesFound === gameState.totalPairs) {
+                        setTimeout(() => {
+                            alert("太棒了！游戏通关！");
+                            startGame(); // 重新开始
+                        }, 500);
+                    }
+
+                } else {
+                    // 匹配失败
+                    setTimeout(() => {
+                        element.classList.remove('selected');
+                        if(gameState.selectedCard) gameState.selectedCard.classList.remove('selected');
+                        gameState.selectedCard = null;
+                    }, 500);
+                }
+            }
+        }
+
+        window.startLearning = startLearning;
+        window.startGame = startGame;
+        window.resetProgress = resetProgress;
+
+    </script>
+</body>
+</html>
